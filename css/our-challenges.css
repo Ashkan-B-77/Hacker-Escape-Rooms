@@ -221,3 +221,13 @@
         padding-bottom: 87px;
     }
 }
+
+@media (min-width: 1920px) {
+    .challenges__list--all {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+    }
+    .challenges__item {
+        max-width: 600px;
+    }
+}
