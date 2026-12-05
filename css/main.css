@@ -32,7 +32,7 @@
 }
 
 :root {
-  --color-navy: #011827;
+  --color-navy: #021928;
   --color-light-blue: #8ACFE5;
   --color-steel-blue: #36769D;
   --color-red: #E3170A;
@@ -313,7 +313,7 @@ body {
   height: 100%;
   background: #fff;
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(1, 24, 39, 0.19);
+  box-shadow: 0 2px 8px rgba(2, 25, 40, 0.19);
   overflow: hidden;
 }
 
