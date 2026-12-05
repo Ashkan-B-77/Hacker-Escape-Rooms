@@ -221,3 +221,10 @@
         padding-bottom: 87px;
     }
 }
+
+@media (min-width: 1920px) {
+    .challenges__list--all {
+        max-width: 2000px;
+        margin-inline: auto;
+    }
+}
