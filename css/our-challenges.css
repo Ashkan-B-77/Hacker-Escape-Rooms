@@ -228,3 +228,25 @@
         margin-inline: auto;
     }
 }
+
+.filter-mode {
+    border: none;
+    padding: 0;
+    margin: 15px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-mode__legend {
+    padding: 0;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.filter-mode__option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
