@@ -122,11 +122,17 @@ body {
   gap: 13px;
   color: inherit;
   text-decoration: none;
+  transform-origin: center;
 }
 
 .header__logo {
   width: 128px;
   height: auto;
+}
+
+.header__brand:has(.header__logo:hover, .header__title:hover) .header__title {
+  color: var(--color-grey);
+  transform: scale(1.05);
 }
 
 .header__title {
@@ -212,8 +218,10 @@ body {
   text-decoration: none;
 }
 
-.nav__link--contact {
-  color: #fff;
+.nav__link:hover {
+  display: inline-block;
+  transform: scale(1.05);
+  color: var(--color-light-blue);
 }
 
 /*--------------------- hero/actions ---------------------*/
@@ -525,10 +533,6 @@ body {
 
   .nav__link {
     font-size: 24px;
-  }
-
-  .nav__link--contact {
-    color: var(--color-light-blue);
   }
 
   /*--------------------- hero/actions ---------------------*/
