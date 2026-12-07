@@ -18,15 +18,17 @@ export function filterByLabelsAndText(challenges, filters) {
             filters.labels.length === 0 ||
             (mode === "or"
                 ? filters.labels.some(function (label) {
-                      return challenge.labels.includes(label);
-                  })
+                    return challenge.labels.includes(label);
+                })
                 : filters.labels.every(function (label) {
-                      return challenge.labels.includes(label);
-                  }));
+                    return challenge.labels.includes(label);
+                })
+            );
 
         const matchesText =
             challenge.title.toLowerCase().includes(text) ||
             challenge.description.toLowerCase().includes(text);
+
         return hasLabels && matchesText;
     });
 }
