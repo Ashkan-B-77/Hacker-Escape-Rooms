@@ -14,7 +14,7 @@ const onsiteCheckbox = document.querySelector("input[value='onsite-challenges']"
 const minRadioRatings = document.querySelectorAll("input[name='min-rating']");
 const maxRadioRatings = document.querySelectorAll("input[name='max-rating']");
 
-let labelAndTextFilters = {labels: [], text: ""};
+let labelAndTextFilters = {labels: [], text: "", mode: "and"};
 // ------------------------------------ listeners ------------------------------------
 
 filterCard.classList.add("filter-card--closed");
@@ -68,11 +68,11 @@ async function updateChallengeList() {
 
 async function setupLabelAndTextFilters() {
     const data = await getDataFromApi();
-    const {labelsElement, searchElement} = createFilterControls(data.challenges, (filters) => {
+    const {labelsElement, searchElement, modeElement} = createFilterControls(data.challenges, (filters) => {
         labelAndTextFilters = filters;
         updateChallengeList();
     });
-    document.querySelector("#filter-tags").append(labelsElement);
+    document.querySelector("#filter-tags").append(labelsElement, modeElement);
     document.querySelector("#filter-search").append(searchElement);
 }
 

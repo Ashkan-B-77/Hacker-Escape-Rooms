@@ -1,11 +1,11 @@
 import {getAllLabels} from "./filter-labels-text.js";
 
 export function createFilterControls(challenges, onChange) {
-    const state = {labels: [], text: ""};
+    const state = {labels: [], text: "", mode: "and"};
 
     function update(changes) {
         Object.assign(state, changes);
-        onChange({labels: [...state.labels], text: state.text});
+        onChange({labels: [...state.labels], text: state.text, mode: state.mode});
     }
 
     // ----- search field -----
@@ -53,5 +53,35 @@ export function createFilterControls(challenges, onChange) {
         labelsElement.append(item);
     });
 
-    return {labelsElement, searchElement};
+    // ----- AND / OR setting -----
+    const modeElement = document.createElement("fieldset");
+    modeElement.className = "filter-mode";
+
+    const modeLegend = document.createElement("legend");
+    modeLegend.className = "filter-mode__legend";
+    modeLegend.textContent = "Tag matching";
+    modeElement.append(modeLegend);
+
+    [
+        {value: "and", text: "Match all selected tags"},
+        {value: "or", text: "Match any selected tag"},
+    ].forEach(function (option) {
+        const label = document.createElement("label");
+        label.className = "filter-mode__option";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "label-mode";
+        radio.value = option.value;
+        radio.checked = option.value === state.mode;
+
+        radio.addEventListener("change", function () {
+            update({mode: radio.value});
+        });
+
+        label.append(radio, option.text);
+        modeElement.append(label);
+    });
+
+    return {labelsElement, searchElement, modeElement};
 }
