@@ -103,6 +103,13 @@ html.booking-scroll-lock body {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  transition: var(--transition-up);
+}
+
+.booking-button:hover {
+  background: var(--color-grey);
+  color: var(--color-red);
+  transform: var(--scale-up);
 }
 
 .booking-button:disabled {
@@ -172,6 +179,13 @@ html.booking-scroll-lock body {
   font: inherit;
   font-weight: 700;
   cursor: pointer;
+  transition: var(--transition-up);
+}
+
+.booking-dialog__back:hover {
+  background: var(--color-navy);
+  color: var(--color-white);
+  transform: var(--scale-up);
 }
 
 /* Smaller screens */
