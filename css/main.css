@@ -315,6 +315,7 @@ body {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(2, 25, 40, 0.19);
   overflow: hidden;
+  transition: box-shadow 0.3s ease;
 }
 
 .room-card__image {
@@ -715,4 +716,8 @@ body {
   .footer {
     padding-left: calc((100% - 1280px) / 2 + 108px);
   }
+}
+
+.room-card:hover, .challenges__item .room-card:hover {
+  box-shadow: 0 12px 28px rgba(2, 25, 40, 0.35);
 }
