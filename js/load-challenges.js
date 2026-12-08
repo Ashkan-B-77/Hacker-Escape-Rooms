@@ -11,9 +11,8 @@ async function loadChallenges() {
             .sort((a, b) => b.rating - a.rating)
             .slice(0, 3);
 
-                // replaceChildren removes the loading indicator and adds the cards
+        // replaceChildren removes the loading indicator and adds the cards
         topContainer.replaceChildren(...topThree.map(createCard));
-        
     }
 }
 
