@@ -44,3 +44,37 @@ test("text matches the title and is trimmed", () => {
     const result = filterByLabelsAndText(challenges, { labels: [], text: "  cipher " });
     expect(result.map((c) => c.id)).toEqual([2]);
 });
+
+const modeTestChallenges = [
+    {title: "Alpha", description: "first", labels: ["web", "ai"]},
+    {title: "Beta", description: "second", labels: ["web"]},
+    {title: "Gamma", description: "third", labels: ["ai"]},
+    {title: "Delta", description: "fourth", labels: ["linux"]},
+];
+
+test("OR mode returns challenges that have at least one chosen label", () => {
+    const result = filterByLabelsAndText(modeTestChallenges, {
+        labels: ["web", "ai"],
+        text: "",
+        mode: "or",
+    });
+    expect(result.map((c) => c.title)).toEqual(["Alpha", "Beta", "Gamma"]);
+});
+
+test("OR mode with no chosen labels returns everything", () => {
+    const result = filterByLabelsAndText(modeTestChallenges, {
+        labels: [],
+        text: "",
+        mode: "or",
+    });
+    expect(result).toHaveLength(4);
+});
+
+test("AND mode returns only challenges that have all chosen labels", () => {
+    const result = filterByLabelsAndText(modeTestChallenges, {
+        labels: ["web", "ai"],
+        text: "",
+        mode: "and",
+    });
+    expect(result.map((c) => c.title)).toEqual(["Alpha"]);
+});
