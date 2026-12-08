@@ -257,6 +257,11 @@
     cursor: pointer;
 }
 
+.filter-mode__option span:hover {
+    color: var(--color-steel-blue);
+    transform: var(--scale-up);
+}
+
 .no-matches {
     margin: 40px 20px 0;
     text-align: center;

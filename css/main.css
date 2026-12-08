@@ -148,14 +148,14 @@ body {
   transform-origin: center;
 }
 
+.header__brand:hover {
+  color: var(--color-grey);
+  transform: scale(1.02);
+}
+
 .header__logo {
   width: 128px;
   height: auto;
-}
-
-.header__brand:hover .header__title {
-  color: var(--color-grey);
-  transform: var(--scale-up);
 }
 
 .header__title {
