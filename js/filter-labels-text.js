@@ -26,6 +26,7 @@ export function filterByLabelsAndText(challenges, filters) {
             );
 
         const matchesText =
+            text.length < 3 ||
             challenge.title.toLowerCase().includes(text) ||
             challenge.description.toLowerCase().includes(text);
 
