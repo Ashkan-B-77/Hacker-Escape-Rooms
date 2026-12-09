@@ -3,6 +3,15 @@ import { API_BASE } from './api-config.js';
 // Creates a card for a challenge, using the same HTML structure and classes
 // as the cards in index.html, so the existing CSS is applied.
 
+// Shortens text to max characters without cutting words, and adds "…"
+function truncate(text, max = 50) {
+    if (text.length <= max) return text;
+    const cut = text.slice(0, max + 1);
+    const lastSpace = cut.lastIndexOf(' ');
+    const shortened = lastSpace > 0 ? cut.slice(0, lastSpace) : text.slice(0, max);
+    return shortened.trimEnd() + '…';
+}
+
 export function createCard(challenge) {
     const item = document.createElement('li');
     item.className = 'challenges__item';
@@ -59,7 +68,7 @@ export function createCard(challenge) {
 
     const text = document.createElement('p');
     text.className = 'room-card__text';
-    text.textContent = challenge.description;
+    text.textContent = truncate(challenge.description);
 
     const button = document.createElement('button');
     button.type = 'button';
