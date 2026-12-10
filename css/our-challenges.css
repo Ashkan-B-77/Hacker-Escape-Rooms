@@ -21,6 +21,11 @@
     cursor: pointer;
     background-color: var(--color-navy);
     border-radius: 6px;
+    transition: var(--transition-up);
+}
+
+.filter__button:hover {
+    transform: var(--scale-up);
 }
 
 .filter-card {
@@ -58,6 +63,16 @@
     cursor: pointer;
 }
 
+.filter-card__close-button:hover .filter-card__close-line:nth-child(1) {
+    background: var(--color-steel-blue);
+    transform: rotate(45deg) var(--scale-up);
+}
+
+.filter-card__close-button:hover .filter-card__close-line:nth-child(2) {
+    background: var(--color-steel-blue);
+    transform: rotate(-45deg) var(--scale-up);
+}
+
 .filter-card__close-line {
     position: absolute;
     top: 45%;
@@ -66,14 +81,23 @@
     height: 4px;
     background-color: var(--color-navy);
     border-radius: 3px;
+    transition: var(--transition-up);
 }
 
 .filter-card__close-line:nth-child(1) {
     transform: rotate(45deg);
 }
 
+.filter-card__close-line:nth-child(1):hover {
+    transform: rotate(45deg) var(--scale-up);
+}
+
 .filter-card__close-line:nth-child(2) {
     transform: rotate(-45deg);
+}
+
+.filter-card__close-line:nth-child(2):hover {
+    transform: rotate(-45deg) var(--scale-up);
 }
 
 .filter-card__close-line:nth-child(3) {
@@ -110,13 +134,26 @@
     gap: 10px;
 }
 
-.filter-card__left-stars {
+.filter-card__checkbox-container:hover .filter-card__label {
+    display: inline-block;
+    transform: var(--scale-up);
+    color: var(--color-steel-blue);
+}
+
+.filter-card__left-stars, .filter-card__right-stars {
     display: flex;
+    align-items: center;
     gap: 5px;
 }
 
 .filter-card__star-label {
     position: relative;
+}
+
+.filter-card__star-label:hover {
+    outline: 1px solid var(--color-red);
+    border-radius: 25px;
+    transform: var(--scale-up);
 }
 
 .filter-card__rating-radio {
@@ -165,9 +202,20 @@
     cursor: pointer;
 }
 
+.filter-labels__button:hover {
+    background: var(--color-steel-blue);
+    color: var(--color-white);
+    transform: var(--scale-up);
+}
+
 .filter-labels__button[aria-pressed="true"] {
     background: var(--color-navy);
     color: #fff;
+}
+
+.filter-labels__button[aria-pressed="true"]:hover {
+    background: var(--color-red);
+    color: var(--color-white);
 }
 
 .filter-search__input {
@@ -207,6 +255,11 @@
     align-items: center;
     gap: 8px;
     cursor: pointer;
+}
+
+.filter-mode__option span:hover {
+    color: var(--color-steel-blue);
+    transform: var(--scale-up);
 }
 
 .no-matches {

@@ -79,7 +79,9 @@ export function createFilterControls(challenges, onChange) {
             update({mode: radio.value});
         });
 
-        label.append(radio, option.text);
+        const text = document.createElement("span");
+        text.textContent = option.text;
+        label.append(radio, text);
         modeElement.append(label);
     });
 
