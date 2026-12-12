@@ -40,6 +40,10 @@ export function openBooking(challenge, trigger = document.activeElement) {
                         <label for="booking-email">Email</label>
                         <input id="booking-email" name="email" type="email" autocomplete="email" maxlength="254" required>
                     </div>
+                    <div class="booking-dialog__field">
+                        <label for="booking-phone">Phone number</label>
+                        <input id="booking-phone" name="phone" type="tel" autocomplete="tel">
+                    </div>
                     <div class="booking-dialog__field-row">
                         <div class="booking-dialog__field">
                             <label for="booking-time">What time?</label>
@@ -167,6 +171,10 @@ export function openBooking(challenge, trigger = document.activeElement) {
             time: fields.time.value,
             participants
         };
+        const phone = fields.phone.value.trim();
+        if (phone) {
+                   reservation.phone = phone;
+                   }
         fields.controls.disabled = true;
         detailsForm.setAttribute("aria-busy", "true");
         close.disabled = true;
