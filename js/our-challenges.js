@@ -35,6 +35,12 @@ onsiteCheckbox.addEventListener('change', updateChallengeList);
 minRadioRatings.forEach((radio) => {
     radio.addEventListener('change', () => {
         updateStars(".filter-card__left-stars", radio.value);
+
+        const selectedMax = document.querySelector("input[name='max-rating']:checked");
+        if (selectedMax && Number(selectedMax.value) < Number(radio.value)) {
+            selectRating(maxRadioRatings, ".filter-card__right-stars", radio.value);
+        }
+
         updateChallengeList();
     });
 });
@@ -42,11 +48,24 @@ minRadioRatings.forEach((radio) => {
 maxRadioRatings.forEach((radio) => {
     radio.addEventListener('change', () => {
         updateStars(".filter-card__right-stars", radio.value);
+
+        const selectedMin = document.querySelector("input[name='min-rating']:checked");
+        if (selectedMin && Number(selectedMin.value) > Number(radio.value)) {
+            selectRating(minRadioRatings, ".filter-card__left-stars", radio.value);
+        }
+
         updateChallengeList();
     });
 });
 
 // ----------------------------------- functions -------------------------------
+
+function selectRating(radios, starsSelector, value) {
+    radios.forEach((radio) => {
+        radio.checked = radio.value === String(value);
+    });
+    updateStars(starsSelector, value);
+}
 
 function renderChallenges(challenges) {
     const allContainer = document.getElementById('all-challenges');
