@@ -47,7 +47,7 @@ export function openBooking(challenge, trigger = document.activeElement) {
                         </div>
                         <div class="booking-dialog__field">
                             <label for="booking-participants">How many participants?</label>
-                            <select id="booking-participants" name="participants" required></select>
+                            <input id="booking-participants" name="participants" type="number" required>
                         </div>
                     </div>
                     <div class="booking-dialog__actions">
@@ -71,12 +71,15 @@ export function openBooking(challenge, trigger = document.activeElement) {
     const bookingLabel = challenge.type === "online" ? "Book challenge" : "Book room";
     dialog.querySelector("#booking-title").textContent = `${bookingLabel} “${title}”`;
     date.min = today();
-    if (Number.isSafeInteger(minParticipants) && Number.isSafeInteger(maxParticipants) && minParticipants >= 1) {
-        for (let count = minParticipants; count <= maxParticipants; count++) {
-            fields.participants.add(new Option(count, count));
-        }
-    }
-    if (!Number.isInteger(id) || id < 1 || !fields.participants.options.length) {
+    const validLimits = Number.isSafeInteger(minParticipants) &&
+        Number.isSafeInteger(maxParticipants) &&
+        minParticipants >= 1 && maxParticipants >= minParticipants;
+
+    if (Number.isInteger(id) && id > 0 && validLimits) {
+        fields.participants.min = minParticipants;
+        fields.participants.max = maxParticipants;
+        fields.participants.value = minParticipants;
+    } else {
         dateForm.elements.controls.disabled = true;
         status.textContent = "Booking is unavailable for this room.";
     }
